@@ -1,144 +1,73 @@
-# Personified (Numbers Demo)
+# Personified
 
-Personified is a browser game for two players.  
-One player "becomes" a secretly chosen number. The other player has to guess that number by asking questions about its personality, vibe, reputation, etc. You aren't allowed to just ask math questions. You have to treat the number like a person.
+**A two-player guessing game where numbers have personalities.**
 
-This repo is the working numbers-only prototype. It runs fully in the browser using plain HTML, CSS, and vanilla JavaScript. No build step. No backend.
+One player secretly spins a number, then describes it like a person — its vibe, its reputation, its aesthetic. *"It's the kind of number that shows up early and brings snacks."* No math clues allowed. The other player has to guess it before the clock dies. Swap roles, repeat, most points wins.
 
-🎮 **[Play Online](https://personifiednumbers.netlify.app)** - Live deployment of the game
-
----
-
-## Core Loop
-
-1. Players enter their names and match rules in the setup screen.
-   - Range of valid numbers (example: 1 to 10)
-   - How many rounds to play
-   - How long each guessing turn lasts (built in timer)
-   - Option to avoid repeats so you don't get the same number twice in one match :contentReference[oaicite:9]{index=9} :contentReference[oaicite:10]{index=10}
-
-2. The describing player "spins" to lock in a secret random number using a horizontal slot-machine style reel. The chosen number is visually highlighted. :contentReference[oaicite:11]{index=11} :contentReference[oaicite:12]{index=12}
-
-3. The guesser asks questions and tries to figure it out before the timer hits 0.
-   - The secret number is shown to the describing player on screen
-   - A big match timer counts down live
-   - There's a running count of incorrect guesses for tie-breakers later :contentReference[oaicite:13]{index=13} :contentReference[oaicite:14]{index=14}
-
-4. When the guesser is right, you hit "Correct." If they strike out or give up, you record it.
-   - Points and total wrong guesses are tracked per player
-   - Roles automatically swap for the next half-round
-   - After both players have had a turn, that is one full round in the match logic :contentReference[oaicite:15]{index=15} :contentReference[oaicite:16]{index=16}
-
-5. At the end, a scoreboard screen shows the winner based on points, then on total incorrect guesses as a tie-breaker. If it is still tied, it calls for Sudden Death. :contentReference[oaicite:17]{index=17} :contentReference[oaicite:18]{index=18}
+This is a native iOS app built with **React Native + Expo** (managed workflow). One phone, two players, no accounts, no backend.
 
 ---
 
-## Screens in the App
+## Running the app
 
-All screens are already built and styled. They just show and hide using classes in JS, so the whole thing feels like a mini app. :contentReference[oaicite:19]{index=19} :contentReference[oaicite:20]{index=20}
-
-### Setup / Lobby
-- Enter Player 1 and Player 2 names
-- Pick range min and max for the random number generator
-- Choose number of rounds
-- Set the timer (seconds)
-- Toggle "Avoid repeats this match"
-- Accessibility notes:
-  - Form inputs use labels and aria-invalid for validation feedback
-  - There's a screen reader friendly skip link at the top ("Skip to setup") for keyboard users
-  - Invalid fields are highlighted and focused automatically if setup is not valid :contentReference[oaicite:21]{index=21} :contentReference[oaicite:22]{index=22} :contentReference[oaicite:23]{index=23}
-
-### How To Play
-- In-game rules explanation
-- Plain language instructions on roles, scoring, and round format
-- Simple "Back to Setup" button to return :contentReference[oaicite:24]{index=24}
-
-### Reveal (Spin)
-- Slot-machine style horizontal reel of numbers
-- Spin button animates and recenters the chosen number with a green glow
-- The chosen number is locked in and secretly shown to the describing player
-- Prevents repeat numbers if that setting is enabled, by tracking which numbers have already been seen this match :contentReference[oaicite:25]{index=25} :contentReference[oaicite:26]{index=26} :contentReference[oaicite:27]{index=27}
-
-### Guess / Timer
-- Shows:
-  - "The number is X" (visible only to the answering player)
-  - Countdown timer in mm:ss
-  - Running guess count for this turn
-- Buttons for:
-  - Correct
-  - Incorrect Guess
-  - They give up
-- The timer is enforced in JS with `setInterval` and automatically ends the round on timeout. :contentReference[oaicite:28]{index=28} :contentReference[oaicite:29]{index=29}
-
-### Scoreboard / Results
-- Displays both player names, scores, and total incorrect guesses
-- Declares winner using:
-  1. Score
-  2. Fewer total incorrect guesses
-  3. Otherwise Sudden Death prompt
-- Includes a "Play Again" button that resets state and sends you back to lobby with clean inputs and restored defaults. :contentReference[oaicite:30]{index=30} :contentReference[oaicite:31]{index=31}
-
----
-
-## Features
-
-### Instant local multiplayer
-No account, no backend, just hand the device to Player 1 and Player 2 and play.
-
-### Mobile friendly layout
-The UI is responsive and uses a glassy "card" style that still fits on a phone screen without horizontal scrolling. Touch targets meet at least ~44px tap area. The layout switches to single-column under 640px. :contentReference[oaicite:32]{index=32}
-
-### Animated number reel
-The "spin" experience builds a repeating sequence of numbers, then recenters the chosen number in the viewport with a smooth cubic-bezier transition. The chosen tile gets a green glow pulse. :contentReference[oaicite:33]{index=33} :contentReference[oaicite:34]{index=34} :contentReference[oaicite:35]{index=35}
-
-### Match timer
-Each turn gets a countdown clock. When it hits 0, the round auto-ends as a miss. This keeps pressure high and stops stalling. :contentReference[oaicite:36]{index=36} :contentReference[oaicite:37]{index=37}
-
-### Scoreboard logic
-- 1 point for a correct guess
-- Tracks how many wrong guesses you needed
-- Tie-breaker favors the player who guessed using fewer wrong guesses overall
-- If still tied, calls Sudden Death :contentReference[oaicite:38]{index=38} :contentReference[oaicite:39]{index=39}
-
-### Persisted timer preference
-The app saves your last chosen timer length in `localStorage`, and uses that next match so you do not have to keep typing it. :contentReference[oaicite:40]{index=40}
-
-### Accessibility work
-- `aria-live` region announces dynamic updates to assistive tech (for example when validation fails or when UI state changes)  
-- Setup form uses `aria-invalid` and automatic scroll to the first invalid field on bad input  
-- "Skip to setup" link for keyboard/screen reader users  
-- Visual focus outlines and high contrast tokens  
-- Explicit timer text updates via `aria-live` so a screen reader can keep up with the countdown (the code uses a live region and `requestAnimationFrame` announcements) :contentReference[oaicite:41]{index=41} :contentReference[oaicite:42]{index=42} :contentReference[oaicite:43]{index=43}
-
----
-
-## Tech Stack
-
-- **HTML5** for structure and screen sections (`index.html`).
-- **CSS** for the glass UI, responsive grid, focus states, accessible contrast, and the animated slot reel visuals (`style.css`). The palette uses dark backgrounds, translucent cards, and neon accent states. :contentReference[oaicite:44]{index=44} :contentReference[oaicite:45]{index=45}
-- **Vanilla JavaScript** for:
-  - State management (players, rounds, timer, guesses)
-  - Navigation between screens without a router
-  - Slot reel spin animation and selection
-  - Scoreboard and winner calculation
-  - Persistent timer preference in `localStorage`
-  
-  (`script.js`) :contentReference[oaicite:46]{index=46}
-
-No frameworks. No build tooling. Just open the HTML file.
-
----
-
-## How to Run Locally
-
-You can run this locally with zero setup.
-
-Option 1, easiest:
-1. Download or clone this repo.
-2. Open `index.html` in a modern browser.
-
-Option 2, with a tiny static server:
 ```bash
-# from the repo directory
-python3 -m http.server 8080
-# then open http://localhost:8080 in your browser
+npm install
+npx expo start
+```
+
+- **iPhone**: scan the QR code with the [Expo Go](https://apps.apple.com/app/expo-go/id982107779) app (or the Camera app).
+- **iOS Simulator** (macOS only): press `i` in the terminal.
+- **Browser preview**: press `w` (handy for quick checks; haptics are iOS-only).
+
+> **Why SDK 54?** This project is intentionally pinned to Expo SDK 54 because the App Store
+> version of Expo Go still only supports SDK 54 — Expo Go releases for SDK 55/56 have been
+> [stuck in App Store review](https://expo.dev/changelog/expo-go-and-app-store-may-2026).
+> Once a newer Expo Go ships, upgrade with `npm install expo@latest && npx expo install --fix`.
+
+To ship a real build to TestFlight / the App Store, use [EAS Build](https://docs.expo.dev/build/setup/) (requires a free Expo account and an Apple Developer membership):
+
+```bash
+npx eas-cli@latest build --platform ios
+```
+
+---
+
+## How a match works
+
+1. **Setup** — names, number range (e.g. 1–10), rounds, turn timer, and an optional "no repeat numbers" rule.
+2. **Spin** — the describer spins a slot-machine reel to draw their secret number. Respin freely until you like its vibe, then lock it in.
+3. **Describe & guess** — the secret number shows on screen (describer's eyes only — there's an eye toggle to hide it), the timer ring drains, and every wrong guess is tallied.
+4. **Score** — a correct guess is 1 point for the guesser. Timeout or surrender is a miss. Roles swap each turn; a round is done when both players have described.
+5. **Verdict** — most points wins. Ties go to whoever guessed with fewer total misses. Still tied? **Sudden death.**
+
+The gameplay rules are a 1:1 port of the original web prototype (see `legacy-web/`).
+
+## The fun bits
+
+- **Slot reel** with real momentum — tiles swell as they cross the center line, tick sounds and haptic blips decelerate with the reel, and it lands with a heavy thunk.
+- **Haptics everywhere** — selection blips on the reel, a thud when you lock in, success/warning/error notifications for round outcomes.
+- **Synthesized sound effects** — every sound (ticks, lock-in, the win fanfare) is a tiny WAV generated by `scripts/make-sounds.mjs`. Mute toggle lives in the top bar.
+- **Timer ring** that shifts mint → amber → coral, with countdown beeps and a pulse in the last 10 seconds.
+- **Confetti** when somebody takes the crown.
+- The screen stays awake during play, settings persist between launches, and the app icon is a neon seven-segment "7" generated by `scripts/make-icons.mjs`.
+
+## Project layout
+
+```
+App.tsx                 entry: fonts, providers, animated phase switcher
+src/
+  theme.ts              design tokens (colors, type, spacing, glows)
+  game/                 pure game rules + reducer (ported from the web game)
+  state/                GameContext provider + settings persistence
+  audio/  feedback/     sound manager (expo-audio) + haptic vocabulary
+  components/           glass cards, gradient buttons, slot reel, timer ring…
+  screens/              Setup → Spin → Play → Results
+scripts/
+  make-sounds.mjs       synthesizes all WAV sound effects (no deps)
+  make-icons.mjs        renders all app icons as PNGs (no deps)
+legacy-web/             the original vanilla HTML/CSS/JS prototype
+```
+
+Regenerate all assets with `npm run assets`; type-check with `npm run typecheck`.
+
+> **Note:** the old browser version was deployed from the repo root (Netlify). It now lives in `legacy-web/` — if you still want that site live, point the Netlify publish directory at `legacy-web`.
